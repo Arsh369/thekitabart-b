@@ -6,13 +6,15 @@ import {
   deleteOrder,
 } from "../controllers/orderController.js";
 
+import { protect } from "../middleware/authMiddleware.js";
+
 const router = express.Router();
 
 // POST new order
 router.post("/", createOrder);
 
 // GET all orders
-router.get("/", getOrders);
+router.get("/", protect, getOrders);
 
 // GET single order by ID
 router.get("/:id", getOrderById);

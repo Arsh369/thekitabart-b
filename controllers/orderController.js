@@ -51,9 +51,16 @@ export const createOrder = async (req, res) => {
 // Get all orders
 export const getOrders = async (req, res) => {
   try {
-    const userId = req.query.userId; // from auth middleware
-    console.log(userId);
-    const orders = await Order.find({ userId }).sort({ createdAt: -1 });
+    const { isAdmin, _id: userId } = req.user; // from auth middleware
+
+    let orders;
+    if (isAdmin) {
+      // Admin → see all orders
+      orders = await Order.find().sort({ createdAt: -1 });
+    } else {
+      // Normal user → see only their own orders
+      orders = await Order.find({ userId }).sort({ createdAt: -1 });
+    }
 
     res.status(200).json(orders);
   } catch (error) {
@@ -63,6 +70,7 @@ export const getOrders = async (req, res) => {
     });
   }
 };
+
 
 
 // Get single order by ID
