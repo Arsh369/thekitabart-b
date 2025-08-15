@@ -27,7 +27,7 @@ export const getBookById = async (req, res) => {
 // @route   POST /api/books
 export const createBook = async (req, res) => {
   try {
-    const { title, author, price, originalPrice, image, category } = req.body;
+    const { title, author, price, originalPrice, image, category, description } = req.body;
 
     const book = new Book({
       title,
@@ -36,6 +36,7 @@ export const createBook = async (req, res) => {
       originalPrice,
       image,
       category,
+      description,
     });
 
     const createdBook = await book.save();
@@ -49,7 +50,7 @@ export const createBook = async (req, res) => {
 // @route   PUT /api/books/:id
 export const updateBook = async (req, res) => {
   try {
-    const { title, author, price, originalPrice, image, category } = req.body;
+    const { title, author, price, originalPrice, image, category, description} = req.body;
 
     const book = await Book.findById(req.params.id);
 
@@ -60,7 +61,8 @@ export const updateBook = async (req, res) => {
       book.originalPrice = originalPrice || book.originalPrice;
       book.image = image || book.image;
       book.category = category || book.category;
-
+      book.description = description || book.description;
+      
       const updatedBook = await book.save();
       res.json(updatedBook);
     } else {
