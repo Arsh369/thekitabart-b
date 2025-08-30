@@ -27,7 +27,7 @@ const bookSchema = new mongoose.Schema(
     category: {
       type: String,
       required: [true, "Please specify the category"],
-      enum: ["History", "Novel", "Stories", "Poetry", "Motivational", "Other"],
+      enum: ["Sikh-History", "Novel", "Stories", "Poetry", "Motivational", "Other"],
       default: "Other",
     },
     description: {
